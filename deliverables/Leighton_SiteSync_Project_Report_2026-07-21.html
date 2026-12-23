@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leighton SiteSync Project Report</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --soft: #f8fafc;
+      --accent: #0f172a;
+      --accent-2: #2563eb;
+      --accent-3: #0f766e;
+      --warn: #92400e;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+      font-size: 11.5pt;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 32px 42px;
+    }
+
+    .cover {
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 9pt;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    h1, h2, h3 {
+      color: var(--accent);
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-size: 24pt;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 16pt;
+      margin-top: 26px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    h3 {
+      font-size: 12.5pt;
+      margin-top: 18px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .meta-grid,
+    .two-col,
+    .three-col {
+      display: grid;
+      gap: 14px;
+    }
+
+    .meta-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 14px 16px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 11.5pt;
+    }
+
+    .label {
+      font-size: 9.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background: var(--soft);
+      text-align: left;
+      font-size: 10pt;
+    }
+
+    td {
+      font-size: 10pt;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .flowchart {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.5pt;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 10px 0 18px;
+    }
+
+    .note {
+      border-left: 4px solid var(--accent-3);
+      background: #f0fdfa;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #134e4a;
+      margin: 10px 0 16px;
+    }
+
+    .warning {
+      border-left-color: var(--warn);
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .section-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .small {
+      font-size: 10pt;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 9.5pt;
+      margin: 0 6px 6px 0;
+      color: var(--accent);
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="cover">
+      <p class="eyebrow">Team Submission Report</p>
+      <h1>Leighton SiteSync Project Report</h1>
+      <p>
+        A detailed functional and technical report for the current Leighton SiteSync codebase,
+        prepared from the repository snapshot available on July 21, 2026.
+      </p>
+      <div class="meta-grid">
+        <div class="card">
+          <div class="label">Prepared For</div>
+          <h3>Leighton project team</h3>
+          <p class="small">Operations, planning, site engineering, and reporting stakeholders.</p>
+        </div>
+        <div class="card">
+          <div class="label">Scope</div>
+          <h3>Frontend app, Firestore model, reporting flow, and exports</h3>
+          <p class="small">Based on the current React + Firebase implementation in this repository.</p>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <span class="tag">React 19</span>
+        <span class="tag">Vite</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Firebase Auth</span>
+        <span class="tag">Firestore</span>
+        <span class="tag">Excel Import</span>
+        <span class="tag">CSV Export</span>
+        <span class="tag">Print-to-PDF</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Executive Summary</h2>
+      <p>
+        Leighton SiteSync is a browser-based construction planning and progress control application
+        designed to keep monthly planning, daily site logging, actual tracking uploads, weekly
+        reporting, reconciliation, and management exports in one place. The application is built as
+        a React frontend that talks directly to Firebase Authentication and Firestore, so the current
+        repository does not include a separate backend API server.
+      </p>
+      <p>
+        The system is organized around three user roles: Admin, Planner, and Site Engineer. The role
+        controls which modules are visible and what actions can be taken, especially for uploads and
+        delete operations. Site engineers focus on daily progress capture and actual upload, while
+        planners and admins handle monthly planning, dashboard review, reporting, and record
+        maintenance.
+      </p>
+      <p>
+        The application already covers the core operational loop used in construction progress
+        control: import the monthly plan, record site progress, import actual tracking, compare plan
+        versus actual, produce weekly and monthly summaries, and export the result in CSV or
+        print-friendly form. The report export flow currently relies on browser printing for PDF-style
+        output, not on a dedicated PDF generation library.
+      </p>
+      <div class="note warning">
+        This report is based on code inspection only. No live Firestore records were sampled while
+        preparing it.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Current Solution At A Glance</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Area</th>
+            <th style="width: 36%;">Current Implementation</th>
+            <th style="width: 40%;">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frontend</td>
+            <td>React 19 + Vite 8 + Tailwind CSS 3</td>
+            <td>All screens are rendered in a single SPA-style app with in-memory page switching.</td>
+          </tr>
+          <tr>
+            <td>Authentication</td>
+            <td>Firebase Email/Password Auth</td>
+            <td>User profiles are loaded or created in Firestore after auth state changes.</td>
+          </tr>
+          <tr>
+            <td>Database</td>
+            <td>Cloud Firestore</td>
+            <td>Collections store users, plans, actuals, daily progress, weekly reports, and reasons.</td>
+          </tr>
+          <tr>
+            <td>Input Files</td>
+            <td>XLSX / XLS workbooks</td>
+            <td>Monthly plans and actual tracking are parsed from Excel files using the <code>xlsx</code> package.</td>
+          </tr>
+          <tr>
+            <td>Reporting</td>
+            <td>Dashboard tables, CSV export, browser print</td>
+            <td>The report center can export CSV and open a print window that the browser can save as PDF.</td>
+          </tr>
+          <tr>
+            <td>Backend</td>
+            <td>No server API in repo</td>
+            <td>The <code>backend/</code> directory is currently empty.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Functional Scope And Module Inventory</h2>
+      <p>
+        The application is split into a set of screens and supporting services. Each screen has a
+        clear operational purpose, and most of the data processing happens inside the service and
+        utility layer so the UI stays relatively thin.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%;">Screen / Module</th>
+            <th style="width: 30%;">Purpose</th>
+            <th style="width: 26%;">Primary Data Source</th>
+            <th style="width: 26%;">Operational Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dashboard</td>
+            <td>Live progress view with KPIs, charts, and reconciliation tables.</td>
+            <td>monthlyPlans, actualTracking, dailyProgress</td>
+            <td>Supports month and week selection, live comparisons, and warnings when data is missing.</td>
+          </tr>
+          <tr>
+            <td>Daily Progress</td>
+            <td>Capture engineer progress by date, tower, level, pour, shift, activity, quantity, and reason.</td>
+            <td>dailyProgress</td>
+            <td>Requires a reason. Non-"Not Applicable" reasons require a hindrance duration.</td>
+          </tr>
+          <tr>
+            <td>Monthly Plans</td>
+            <td>Upload the monthly planning workbook and replace existing rows for the same month/year.</td>
+            <td>monthlyPlans</td>
+            <td>Parses Excel, normalizes rows, and stores upload metadata.</td>
+          </tr>
+          <tr>
+            <td>Actual Upload</td>
+            <td>Upload actual tracking workbooks and replace rows for the same month key.</td>
+            <td>actualTracking</td>
+            <td>Supports summary cards and delete-by-month actions.</td>
+          </tr>
+          <tr>
+            <td>Weekly Report</td>
+            <td>Build weekly progress tables, look-ahead notes, and monthly summary notes.</td>
+            <td>weeklyReports, lookAhead, reasons</td>
+            <td>Auto-saves weekly snapshots and can store custom reasons.</td>
+          </tr>
+          <tr>
+            <td>Report Center</td>
+            <td>Export daily, weekly, monthly, and reconciliation datasets.</td>
+            <td>weekly data assembled by reportService</td>
+            <td>Supports CSV export, print preview, and filtering for selected reports.</td>
+          </tr>
+          <tr>
+            <td>Log History</td>
+            <td>Review historical daily entries with filters and export.</td>
+            <td>dailyProgress</td>
+            <td>Delete actions are limited to Admin and Planner in the UI.</td>
+          </tr>
+          <tr>
+            <td>Site Layout</td>
+            <td>Show area and tower reference context for the project.</td>
+            <td>towerConfig, areaConfig, site layout image</td>
+            <td>Useful for mapping progress entries to physical site structure.</td>
+          </tr>
+          <tr>
+            <td>Home</td>
+            <td>Role-aware landing screen with module cards.</td>
+            <td>Current user profile</td>
+            <td>Accessible modules are shown based on the signed-in role.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-break">
+      <h2>4. Architecture Overview</h2>
+      <p>
+        The current architecture is a client-led Firebase application. The UI layer handles screen
+        rendering, the service layer encapsulates Firestore and Auth behavior, and the utility layer
+        handles workbook parsing, normalization, chart/report preparation, and CSV output.
+      </p>
+      <div class="flowchart">Browser / React SPA
+  |
+  v
+Firebase Auth state listener
+  |
+  +--> No signed-in user -> Login screen
+  |
+  +--> Signed-in user -> Load or create users/{uid}
+                        |
+                        v
+                     Role profile
+                        |
+         +--------------+----------------+
+         |                               |
+         v                               v
+    Site Engineer                   Admin / Planner
+         |                               |
+         v                               v
+  Daily Progress / Actual Upload   Dashboard / Planning / Reports
+                        |
+                        v
+                 Firestore collections
+                        |
+                        v
+      Realtime dashboard, reconciliation, and export views</div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Presentation Layer</h3>
+          <ul>
+            <li>Rendered in React without a router.</li>
+            <li><code>App.jsx</code> handles in-memory page switching and role-based defaults.</li>
+            <li><code>AppShell.jsx</code> provides the shared navigation and top bar.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Domain / Service Layer</h3>
+          <ul>
+            <li>Auth, plan upload, actual upload, progress capture, and weekly reports live here.</li>
+            <li>Firestore is read in realtime with <code>onSnapshot</code>.</li>
+            <li>Batch writes are used for replacement uploads and deletions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="two-col" style="margin-top:14px;">
+        <div class="card">
+          <h3>Data Layer</h3>
+          <ul>
+            <li>Firestore collections store the operational records.</li>
+            <li>Excel files are transformed into normalized row objects before write-back.</li>
+            <li>Report datasets are generated from current Firestore state.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Reporting Layer</h3>
+          <ul>
+            <li>Dashboard charts give live management visibility.</li>
+            <li>Report Center exports CSV and print-friendly output.</li>
+            <li>Weekly snapshots are automatically persisted for traceability.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Role Model And Access Control</h2>
+      <p>
+        The app recognizes three roles: Admin, Planner, and Site Engineer. The UI uses those roles to
+        route users to the right default module and to hide or disable actions that should not be
+        available. The code also expects Firestore rules to enforce the same restrictions on the data
+        layer.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%;">Role</th>
+            <th style="width: 42%;">Primary Access</th>
+            <th style="width: 40%;">Important Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Admin</td>
+            <td>Full access to planning, reporting, uploads, daily progress, and deletions.</td>
+            <td>Most unrestricted role in the current UI model.</td>
+          </tr>
+          <tr>
+            <td>Planner</td>
+            <td>Dashboard, monthly plans, weekly reports, report center, site layout, and deletion of progress/history items.</td>
+            <td>Planner has review and maintenance capabilities across most management screens.</td>
+          </tr>
+          <tr>
+            <td>Site Engineer</td>
+            <td>Daily progress entry, actual upload, dashboard, weekly report, site layout, and read-only history views.</td>
+            <td>Deletion options are hidden or blocked in the UI for this role.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Firestore Data Model</h2>
+      <p>
+        Firestore acts as the primary application store. The code listens to these collections in
+        realtime, so the dashboard and reports refresh as soon as new data arrives.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%;">Collection</th>
+            <th style="width: 28%;">Purpose</th>
+            <th style="width: 36%;">Common Fields</th>
+            <th style="width: 18%;">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>users</td>
+            <td>Auth profile and role information.</td>
+            <td>uid, email, role, displayName, createdAt, updatedAt</td>
+            <td>Created or updated after login/register.</td>
+          </tr>
+          <tr>
+            <td>monthlyPlans</td>
+            <td>Imported monthly planning rows.</td>
+            <td>month, monthLabel, year, planId, planMonthKey, tower, level, pour, activity, plannedQuantity, monthPlan, weeklyPlan, cumulativePlan, status</td>
+            <td>Uploading the same month and year replaces previous rows for that month.</td>
+          </tr>
+          <tr>
+            <td>actualTracking</td>
+            <td>Imported actual tracking rows.</td>
+            <td>month, monthLabel, actualMonthKey, monthKey, tower, level, pour, activity, actualQuantity, weeklyActual, source</td>
+            <td>Uploading the same month key replaces previous rows for that month.</td>
+          </tr>
+          <tr>
+            <td>dailyProgress</td>
+            <td>Daily engineer progress records.</td>
+            <td>date, area, tower, level, pour, core, shift, activity, quantity, reason, hindranceReason, startDate, durationInDays, endDate, delayOffsetDays</td>
+            <td>Used as a fallback source when actual tracking is unavailable.</td>
+          </tr>
+          <tr>
+            <td>weeklyReports</td>
+            <td>Saved weekly report snapshots and notes.</td>
+            <td>week, weekIndex, monthKey, monthLabel, totalPlan, totalAchieved, percentage, balance, rows, dataSource, lookAhead, monthlySummary, shortfallReason, riskReason</td>
+            <td>Auto-generated and user-saved snapshots are both stored here.</td>
+          </tr>
+          <tr>
+            <td>lookAhead</td>
+            <td>Weekly look-ahead notes.</td>
+            <td>week, monthKey, text, createdBy, createdAt</td>
+            <td>Supports reporting continuity and future-risk notes.</td>
+          </tr>
+          <tr>
+            <td>shortfallReasons</td>
+            <td>Custom shortfall reason library.</td>
+            <td>name, createdBy, createdAt</td>
+            <td>Extended from default reason options.</td>
+          </tr>
+          <tr>
+            <td>riskReasons</td>
+            <td>Custom risk reason library.</td>
+            <td>name, createdBy, createdAt</td>
+            <td>Extended from default risk options.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. Core Workflow 1: Authentication And Routing</h2>
+      <p>
+        Authentication is handled through Firebase Auth. Once a user signs in, the app loads the
+        profile from the <code>users</code> collection and selects a default page based on the role.
+      </p>
+      <div class="flowchart">Open SiteSync
+  |
+  v
+Firebase auth state listener
+  |
+  +--> no user -> Login / Register
+  |
+  +--> signed in -> load or create users/{uid}
+                       |
+                       v
+                    role check
+                       |
+        +--------------+--------------+
+        |                             |
+        v                             v
+ Site Engineer                  Admin / Planner
+        |                             |
+        v                             v
+ Daily Progress               Dashboard as default page
+        |                             |
+        +-------------+---------------+
+                      |
+                      v
+                  App shell nav
+                      |
+                      v
+               allowed modules only</div>
+    </section>
+
+    <section>
+      <h2>8. Core Workflow 2: Monthly Planner Upload</h2>
+      <p>
+        Monthly planning data can be uploaded from an Excel workbook. The parser supports both a
+        table-style workbook and a concrete-workbook format. The upload replaces any existing rows
+        for the same month and year, which keeps the collection aligned to the latest planner.
+      </p>
+      <div class="flowchart">Monthly Plans screen
+  |
+  v
+Select month, year, and Excel file
+  |
+  v
+parseExcelFile
+  |
+  v
+extractMonthlyPlan
+  |
+  v
+Any plan rows found?
+  |-- no --> show validation message
+  |
+  +-- yes --> uploadMonthlyPlanner
+                  |
+                  v
+            delete existing rows
+                  |
+                  v
+           write normalized rows
+                  |
+                  v
+      dashboard and reports refresh in realtime</div>
+      <ul>
+        <li><code>monthlyPlanService.js</code> deletes old rows for the same month/year before inserting the new upload.</li>
+        <li>Each imported row is tagged with month metadata, an upload timestamp, and the source file name.</li>
+        <li>The UI shows active and archived plan group cards with row counts and planned quantity totals.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Core Workflow 3: Actual Tracking Upload</h2>
+      <p>
+        Actual tracking uses the same upload pattern as monthly planning, but it replaces rows by
+        month key instead of by month/year pair. This lets the team keep the actual tracker tightly
+        synchronized with the workbook that was last approved.
+      </p>
+      <div class="flowchart">Actual Upload screen
+  |
+  v
+Select Excel file
+  |
+  v
+parseExcelFile
+  |
+  v
+extractActualTracking
+  |
+  v
+Any actual rows found?
+  |-- no --> show validation message
+  |
+  +-- yes --> replaceActualTracking
+                  |
+                  v
+           delete matching month rows
+                  |
+                  v
+           write actualTracking rows
+                  |
+                  v
+        weekly report uses actuals first</div>
+      <ul>
+        <li>The upload screen summarizes total rows, total quantity, and number of locations.</li>
+        <li>Delete actions remove an entire month upload after confirmation.</li>
+        <li>The reporting layer prefers actualTracking for a month when it exists, and falls back to dailyProgress otherwise.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. Core Workflow 4: Daily Progress Capture</h2>
+      <p>
+        Daily progress is the operational heart of the app. Site engineers enter the day, area,
+        tower, level, pour, shift, activity, quantity, and reason. If the reason is not
+        <code>Not Applicable</code>, the app requires a hindrance duration and calculates the resume
+        date automatically.
+      </p>
+      <div class="flowchart">Daily Progress form
+  |
+  v
+Choose area, tower, level, pour, shift, activity, quantity, reason
+  |
+  v
+Reason selected?
+  |-- no --> error message
+  |
+  +-- yes --> reason = Not Applicable?
+                 |-- yes --> duration = 0
+                 |-- no  --> require hindrance duration
+  |
+  v
+addProgress
+  |
+  v
+write to dailyProgress
+  |
+  v
+Dashboard and Log History update live</div>
+      <ul>
+        <li>Area, tower, level, and pour dropdowns are driven by the site configuration data.</li>
+        <li>The form supports an <code>Others</code> activity path for custom activity text.</li>
+        <li>Admin and Planner users can delete entries in the UI; the app assumes Firestore rules match that restriction.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>11. Core Workflow 5: Weekly Reporting And Export</h2>
+      <p>
+        Weekly reporting combines the plan, actual, and progress data streams into a management-ready
+        table. The weekly report screen auto-saves snapshots, stores shortfall and risk notes, and can
+        save custom reason labels for reuse.
+      </p>
+      <div class="flowchart">monthlyPlans + actualTracking + dailyProgress
+  |
+  v
+subscribeToWeeklyData
+  |
+  v
+Select month and week
+  |
+  v
+Actual tracking exists for month?
+  |-- yes --> use actualTracking as achieved source
+  |
+  +-- no  --> use dailyProgress as fallback source
+  |
+  v
+Build weekly rows, look-ahead, summary, and reconciliation data
+  |
+  v
+Auto-save weekly snapshot to weeklyReports
+  |
+  v
+Save look-ahead note and reason notes
+  |
+  v
+Report Center exports CSV or opens print view for PDF</div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Weekly Report Screen</h3>
+          <ul>
+            <li>Shows week-by-week planned, achieved, shortfall, look-ahead, and month summary data.</li>
+            <li>Stores snapshot records in <code>weeklyReports</code>.</li>
+            <li>Can save custom shortfall and risk reasons to Firestore.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Report Center</h3>
+          <ul>
+            <li>Exports daily, weekly, monthly, and reconciliation datasets.</li>
+            <li>Provides filters for selected reports.</li>
+            <li>Uses browser print for PDF-style output.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>12. Reporting And Analytics Detail</h2>
+      <p>
+        The dashboard and reporting service generate a wide set of business views from the same data
+        sources. This keeps management reporting consistent across the live dashboard, weekly report,
+        and export center.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%;">Output</th>
+            <th style="width: 30%;">What It Shows</th>
+            <th style="width: 30%;">Derived From</th>
+            <th style="width: 20%;">Why It Matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Summary Table</td>
+            <td>Planned quantity, actual quantity, variance, and completion percent.</td>
+            <td>Weekly aggregate data</td>
+            <td>Immediate high-level performance check.</td>
+          </tr>
+          <tr>
+            <td>Planned vs Actual (Live)</td>
+            <td>Progress bar comparing monthly planner against actual tracking.</td>
+            <td>monthlyPlans and actualTracking</td>
+            <td>Shows whether the month is on target.</td>
+          </tr>
+          <tr>
+            <td>Planned vs Daily Tracked (Live)</td>
+            <td>Progress bar comparing planner against daily progress entries.</td>
+            <td>monthlyPlans and dailyProgress</td>
+            <td>Useful when actual workbook is not yet uploaded.</td>
+          </tr>
+          <tr>
+            <td>Histogram and S-Curve</td>
+            <td>Daily bars plus cumulative S-curves for plan and actual.</td>
+            <td>Daily chart rows built from plan and achieved records</td>
+            <td>Shows trend shape and accumulated delivery pattern.</td>
+          </tr>
+          <tr>
+            <td>Concrete Distribution</td>
+            <td>Tracked vs planned share in a donut chart.</td>
+            <td>Current weekly total plan and achieved values</td>
+            <td>Very fast visual split for management review.</td>
+          </tr>
+          <tr>
+            <td>Actual vs Planned Bar Graph</td>
+            <td>Top tower comparison plus overall cumulative row.</td>
+            <td>Aggregated tower rows</td>
+            <td>Highlights hotspots and tower-level variance.</td>
+          </tr>
+          <tr>
+            <td>Daily Log Reconciliation</td>
+            <td>Actual tracking versus daily logs, with variance and status flags.</td>
+            <td>actualTracking and dailyProgress</td>
+            <td>Identifies missing logs, mismatches, and discrepancies.</td>
+          </tr>
+          <tr>
+            <td>Previous Months Performance</td>
+            <td>Historical planned, achieved, variance, and weekly breakdown.</td>
+            <td>monthPerformanceRows</td>
+            <td>Useful for trend review and management escalation.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">
+        The report service generates five export-ready datasets: Daily Report, Weekly Report, Monthly
+        Summary, Previous Months Performance, and Daily Log Reconciliation.
+      </div>
+      <p>
+        The Report Center also supports filtering for selected datasets. The filterable reports can be
+        narrowed by from-date, to-date, tower, sort order, and shortfall reason. This is especially
+        useful when reviewing delay-heavy or reconciliation-heavy periods.
+      </p>
+    </section>
+
+    <section>
+      <h2>13. Input Rules And Normalization</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Monthly Planner Parsing</h3>
+          <ul>
+            <li>Accepts both table-style workbooks and concrete workbook layouts.</li>
+            <li>Normalizes row data into tower, level, pour, activity, planned quantity, weekly plan, and cumulative plan.</li>
+            <li>Deduplicates rows using a signature built from date, tower, level, pour, and quantity.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Actual Tracking Parsing</h3>
+          <ul>
+            <li>Accepts a day-wise workbook with date, tower/location, level/pour, quantity, and total achieved quantity.</li>
+            <li>Also supports the concrete workbook layout with Plan and Actual rows.</li>
+            <li>Distributes daily actual quantities across items when the workbook provides a daily total.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="two-col" style="margin-top:14px;">
+        <div class="card">
+          <h3>Daily Progress Validation</h3>
+          <ul>
+            <li>Reason selection is mandatory.</li>
+            <li>If the reason is not <code>Not Applicable</code>, hindrance duration must be greater than zero.</li>
+            <li>The app calculates <code>endDate</code> and <code>delayOffsetDays</code> from the date and duration.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Reporting Normalization</h3>
+          <ul>
+            <li>Quantities are rounded to one decimal place in most report outputs.</li>
+            <li>Activity names are normalized so concrete-related values can be matched reliably.</li>
+            <li>Daily log reasons are filtered so "Not Applicable" does not count as a hindrance reason.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-break">
+      <h2>14. Current Technical Observations</h2>
+      <ul>
+        <li>The repo currently has no separate backend service; all data access is from the frontend.</li>
+        <li><code>App.jsx</code> uses internal page state instead of a URL router, so direct deep links and browser history are limited.</li>
+        <li>Report PDF output is browser-driven through the print window, which is functional but less deterministic than a dedicated PDF generator.</li>
+        <li><code>frontend/src/utils/reportGenerator.js</code> is currently an empty placeholder file.</li>
+        <li>The Firebase config is defined in the frontend source, so environment separation should be reviewed before production hardening.</li>
+        <li>Delete actions are hidden or blocked in the UI for some roles, but Firestore security rules must still enforce the same policy.</li>
+        <li>The dashboard and weekly report logic are intentionally resilient, falling back to daily progress when no actual tracking workbook is available for the selected month.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>15. Recommendations And Next Steps</h2>
+      <ol>
+        <li>
+          Add or formalize Firestore security rules so role restrictions are enforced at the data
+          layer, not only in the UI.
+        </li>
+        <li>
+          Introduce a real routing layer if the team wants bookmarkable URLs, browser back-button
+          support, or better page-level analytics.
+        </li>
+        <li>
+          Consider a dedicated document export pipeline if the team needs branded PDF or Word output
+          with consistent pagination and headers.
+        </li>
+        <li>
+          Decide whether the empty <code>reportGenerator.js</code> file should become the central
+          report assembly module or be removed if it is no longer needed.
+        </li>
+        <li>
+          Add automated tests for Excel parsing, reconciliation calculations, and export edge cases to
+          reduce regressions when workbook formats change.
+        </li>
+        <li>
+          If a server-side audit trail becomes important, introduce a backend or Cloud Functions layer
+          for validation, archival, and notification workflows.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>16. Key Source Files Reviewed</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">File</th>
+            <th style="width: 72%;">Purpose In The System</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>frontend/src/App.jsx</code></td><td>Auth gate, current page state, role-based initial routing, and shell selection.</td></tr>
+          <tr><td><code>frontend/src/firebase.js</code></td><td>Firebase app initialization, Auth, and Firestore setup.</td></tr>
+          <tr><td><code>frontend/src/services/authService.js</code></td><td>Login, registration, logout, auth subscription, and user profile creation.</td></tr>
+          <tr><td><code>frontend/src/services/monthlyPlanService.js</code></td><td>Monthly plan uploads, replacement, archive, delete, and realtime subscriptions.</td></tr>
+          <tr><td><code>frontend/src/services/actualTrackingService.js</code></td><td>Actual tracking uploads, delete-by-month, and realtime subscriptions.</td></tr>
+          <tr><td><code>frontend/src/services/dprService.js</code></td><td>Daily progress create, delete, and realtime subscriptions.</td></tr>
+          <tr><td><code>frontend/src/services/weeklyReportService.js</code></td><td>Weekly aggregation, snapshot saving, monthly performance, and report inputs.</td></tr>
+          <tr><td><code>frontend/src/services/reportService.js</code></td><td>Builds the exportable datasets for the Report Center.</td></tr>
+          <tr><td><code>frontend/src/services/reasonService.js</code></td><td>Default reasons plus custom shortfall and risk reason storage.</td></tr>
+          <tr><td><code>frontend/src/utils/excelParser.js</code></td><td>Reads Excel workbooks into row arrays.</td></tr>
+          <tr><td><code>frontend/src/utils/extractMonthlyPlan.js</code></td><td>Normalizes monthly plan workbook content into Firestore-ready rows.</td></tr>
+          <tr><td><code>frontend/src/utils/extractActualTracking.js</code></td><td>Normalizes actual tracking workbook content into Firestore-ready rows.</td></tr>
+          <tr><td><code>frontend/src/utils/exportCsv.js</code></td><td>CSV export and print window generation.</td></tr>
+          <tr><td><code>frontend/src/pages/Dashboard.jsx</code></td><td>Live KPI dashboard, charts, reconciliation, and monthly performance review.</td></tr>
+          <tr><td><code>frontend/src/pages/DailyProgress.jsx</code></td><td>Daily site progress entry form and history cards.</td></tr>
+          <tr><td><code>frontend/src/pages/MonthlyPlans.jsx</code></td><td>Monthly workbook upload and plan listing.</td></tr>
+          <tr><td><code>frontend/src/pages/ActualUpload.jsx</code></td><td>Actual workbook upload and month-level summary cards.</td></tr>
+          <tr><td><code>frontend/src/pages/WeeklyReport.jsx</code></td><td>Weekly progress reporting, notes, and auto-save of snapshots.</td></tr>
+          <tr><td><code>frontend/src/pages/Reports.jsx</code></td><td>Report selection, filtering, CSV export, and print preview.</td></tr>
+          <tr><td><code>frontend/src/pages/LogHistory.jsx</code></td><td>Historical daily log browsing, filtering, and export.</td></tr>
+          <tr><td><code>frontend/src/pages/SiteLayout.jsx</code></td><td>Site area and tower reference display.</td></tr>
+          <tr><td><code>frontend/src/components/AppShell.jsx</code></td><td>Shared navigation, title bar, and responsive shell layout.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>17. Closing Summary</h2>
+      <p>
+        The current SiteSync codebase already covers the most important operational reporting loop for
+        the project team: login, role-based navigation, monthly planning, daily progress capture,
+        actual tracking uploads, weekly consolidation, reconciliation, and export. The core business
+        logic is present and the application is structured cleanly enough to extend further.
+      </p>
+      <p>
+        The biggest remaining decisions are architectural rather than functional: whether the team
+        wants a backend layer, whether a true router is needed, whether PDF/Word exports should be
+        generated by a dedicated library, and how much server-side enforcement is required around
+        permissions and auditability.
+      </p>
+      <p>
+        From a delivery perspective, the app already provides a practical operations toolkit for
+        planners and site engineers. From a product perspective, the next step is to harden security,
+        reduce friction in navigation and export, and decide whether to invest in a formal backend or
+        keep the system Firebase-first.
+      </p>
+    </section>
+
+    <div class="footer">
+      Generated for team submission from the current repository snapshot on July 21, 2026.
+    </div>
+  </div>
+</body>
+</html>
